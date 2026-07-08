@@ -249,6 +249,14 @@ export const PRODUCTS: Product[] = [
 
 export const SPAR_STORES: SPARStore[] = [
   {
+    id: "store-bulwer",
+    name: "SPAR Bulwer",
+    address: "Main Road, Bulwer, KwaZulu-Natal, 3244",
+    phone: "039 833 1033",
+    distance: "1.2 km",
+    isParticipating: true
+  },
+  {
     id: "store-sandton",
     name: "SPAR Sandton City",
     address: "Sandton City Mall, Riviera Rd, Sandton, Johannesburg, 2196",

@@ -35,7 +35,7 @@ export default function App() {
   const [lang, setLang] = useState<Language>("en");
   const [textSize, setTextSize] = useState<TextSize>("large");
   const [themeMode, setThemeMode] = useState<ThemeMode>("light");
-  const [enableSoundFeedback, setEnableSoundFeedback] = useState<boolean>(true);
+  const [enableSoundFeedback, setEnableSoundFeedback] = useState<boolean>(false);
 
   // Screen state: "home" | "browse" | "voice" | "specials" | "helper" | "cart" | "history" | "store-locator"
   const [currentScreen, setCurrentScreen] = useState<string>("home");
@@ -125,11 +125,11 @@ export default function App() {
     setGpsLoading(true);
     playActionFeedback("Finding nearest SPAR store via GPS. Isitholi sendawo.");
     setTimeout(() => {
-      // Pick a store at random or sequentially to simulate movement
-      const randomIndex = Math.floor(Math.random() * SPAR_STORES.length);
-      setNearestStore(SPAR_STORES[randomIndex]);
+      // Connect specifically to SPAR Bulwer as requested
+      const bulwerStore = SPAR_STORES.find(s => s.id === "store-bulwer") || SPAR_STORES[0];
+      setNearestStore(bulwerStore);
       setGpsLoading(false);
-      showAlert("📍 " + SPAR_STORES[randomIndex].name + " connected!", "success");
+      showAlert("📍 " + bulwerStore.name + " connected successfully!", "success");
     }, 1500);
   };
 
@@ -138,9 +138,9 @@ export default function App() {
     playVibe();
     if (enableSoundFeedback) {
       playBeep();
+      const txt = lang === "zu" && zuSpeakMsg ? zuSpeakMsg : speakMsg;
+      speakText(txt, lang);
     }
-    const txt = lang === "zu" && zuSpeakMsg ? zuSpeakMsg : speakMsg;
-    speakText(txt, lang);
   };
 
   const showAlert = (message: string, type: "success" | "info" = "info") => {
@@ -1823,6 +1823,43 @@ export default function App() {
                         <span>Swipe Card</span>
                       </button>
                     </div>
+
+                    {paymentMethod === "card" && (
+                      <div className="mt-4 p-5 rounded-2xl bg-zinc-50 border-2 border-emerald-500/30 space-y-3 text-left">
+                        <div className="bg-emerald-50 text-emerald-800 p-3 rounded-xl text-sm font-bold flex items-center gap-2">
+                          <span>💡</span>
+                          <span><strong>Easy Testing Mode:</strong> No credit card validation is performed. You can leave this form empty or type any random numbers to place your order!</span>
+                        </div>
+                        <div className="grid grid-cols-1 gap-2">
+                          <div>
+                            <label className="block text-xs font-black text-zinc-600 uppercase tracking-wider">Card Number (Optional):</label>
+                            <input 
+                              type="text" 
+                              placeholder="4000 1234 5678 9010" 
+                              className="w-full p-3 rounded-lg border border-gray-300 text-base font-mono bg-white text-zinc-900"
+                            />
+                          </div>
+                          <div className="grid grid-cols-2 gap-2">
+                            <div>
+                              <label className="block text-xs font-black text-zinc-600 uppercase tracking-wider">Expiry Date:</label>
+                              <input 
+                                type="text" 
+                                placeholder="MM/YY" 
+                                className="w-full p-3 rounded-lg border border-gray-300 text-base font-mono bg-white text-zinc-900"
+                              />
+                            </div>
+                            <div>
+                              <label className="block text-xs font-black text-zinc-600 uppercase tracking-wider">CVV:</label>
+                              <input 
+                                type="text" 
+                                placeholder="000" 
+                                className="w-full p-3 rounded-lg border border-gray-300 text-base font-mono bg-white text-zinc-900"
+                              />
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    )}
                   </div>
 
                   {/* Summary and place order */}
