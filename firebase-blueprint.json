@@ -1,0 +1,44 @@
+{
+  "entities": {
+    "SharedList": {
+      "title": "SharedList",
+      "description": "A remote shared shopping list managed by a family helper",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "elderName": { "type": "string" },
+        "helperName": { "type": "string" },
+        "items": { "type": "array" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["id", "elderName", "helperName", "items"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "An order placed by the senior citizen or helper",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "date": { "type": "string" },
+        "items": { "type": "array" },
+        "total": { "type": "number" },
+        "status": { "type": "string" },
+        "deliveryType": { "type": "string" },
+        "paymentMethod": { "type": "string" },
+        "customAddress": { "type": "string" },
+        "customPhone": { "type": "string" }
+      },
+      "required": ["id", "date", "items", "total", "status", "deliveryType", "paymentMethod"]
+    }
+  },
+  "firestore": {
+    "sharedLists/{listId}": {
+      "schema": { "$ref": "#/entities/SharedList" },
+      "description": "Collections of shared lists for remote help"
+    },
+    "orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Stores grocery orders placed through the EasySPAR app"
+    }
+  }
+}

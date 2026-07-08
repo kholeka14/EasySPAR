@@ -1,0 +1,6 @@
+{
+  "name": "EasySPAR",
+  "description": "A simplified, high-contrast, voice-assisted grocery ordering app designed for senior citizens in South Africa, with English and isiZulu support.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
